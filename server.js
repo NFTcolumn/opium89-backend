@@ -9,7 +9,11 @@ const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:8000'
+  origin: [
+    'http://localhost:8000',
+    'https://opium.mindofmansa.com',
+    process.env.FRONTEND_URL
+  ].filter(Boolean)
 }));
 app.use(express.json());
 
